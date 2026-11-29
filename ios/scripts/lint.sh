@@ -7,7 +7,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-sources=(Sanoe Tests Widgets)
+sources=(Sanoe Shared Tests Widgets)
 
 if [[ "${1:-}" == "--fix" ]]; then
   xcrun swift-format format --in-place --parallel --recursive "${sources[@]}"

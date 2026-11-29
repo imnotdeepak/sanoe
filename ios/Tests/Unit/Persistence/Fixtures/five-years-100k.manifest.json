@@ -1,0 +1,61 @@
+{
+  "distinctEntryDays" : 1826,
+  "entries" : 100000,
+  "entriesOnDSTTransitionDays" : 602,
+  "entriesPerSource" : {
+    "manual" : 89806,
+    "widget" : 10194
+  },
+  "entriesPerTimeZone" : {
+    "America\/Toronto" : 93537,
+    "America\/Vancouver" : 1260,
+    "Asia\/Kolkata" : 1314,
+    "Asia\/Tokyo" : 1316,
+    "Australia\/Lord_Howe" : 822,
+    "Europe\/London" : 1751
+  },
+  "entriesPerTracker" : {
+    "breathwork" : 5932,
+    "cold-shower" : 4069,
+    "custom-stretch-breaks" : 7966,
+    "meditation" : 8015,
+    "mobility" : 6057,
+    "pull-ups" : 7864,
+    "push-ups" : 12020,
+    "reading" : 10122,
+    "sunlight" : 7954,
+    "water" : 30001
+  },
+  "firstEntryDay" : 20210101,
+  "generatorVersion" : 1,
+  "goalRevisions" : 24,
+  "healthSamples" : 20000,
+  "healthSamplesPerType" : {
+    "HKQuantityTypeIdentifierDietaryWater" : 3088,
+    "HKQuantityTypeIdentifierStepCount" : 16912
+  },
+  "lastEntryDay" : 20251231,
+  "quantityPerTracker" : {
+    "breathwork" : 3009960,
+    "cold-shower" : 4069,
+    "custom-stretch-breaks" : 23600,
+    "meditation" : 7598400,
+    "mobility" : 6384000,
+    "pull-ups" : 62322,
+    "push-ups" : 270789,
+    "reading" : 327403,
+    "sunlight" : 16713000,
+    "water" : 11898740
+  },
+  "sha256" : "0c5274e8a2b3ebc0b586a8e1497c79f6002fbc7d6021744768834284440b94b0",
+  "spec" : {
+    "dayCount" : 1826,
+    "entryCount" : 100000,
+    "healthSampleCount" : 20000,
+    "name" : "five-years-100k",
+    "seed" : 20261129,
+    "startDay" : 20210101
+  },
+  "trackerDays" : 17889,
+  "trackers" : 11
+}
