@@ -1,6 +1,6 @@
 # ADR 0005: Backup and restore policy (P0.4)
 
-- **Status:** Proposed. Owner decisions are marked **Owner** below. The restore prototype waits for the P0.3 store choice.
+- **Status:** Accepted by the owner on 2026-11-29, including both owner decisions (§4 device backup, §6 passphrase) as proposed. §4 still needs App Review confirmation before release. The restore prototype waits for the P0.3 store choice.
 - **Owner:** Product owner (LycheeCorp)
 - **Date:** 2026-11-29
 - **Blueprint:** §14 (backup and restore, storage split), §12 (two stores), §13 (restore without entitlement; no copy protection), §8 (sync identifiers), §9 (App Group), §17 (P0.4)
@@ -39,9 +39,9 @@
 
 The tradeoff: after the first unlock, data in the first row is readable while the device is locked. It stays encrypted at rest before the first unlock.
 
-## 4. Device backup and transfer (**Owner** decision; App Review confirmation required)
+## 4. Device backup and transfer (owner accepted 2026-11-29; App Review confirmation required)
 
-**Proposed:** keep the primary store **included** in the device's iCloud or computer backup. That is the only automatic recovery path when someone moves to a new iPhone. iOS backups are controlled by the user and encrypted by Apple, and with Advanced Data Protection iCloud Backup is end-to-end encrypted. Sanoe itself never writes personal data to iCloud or CloudKit (§14).
+**Decision:** keep the primary store **included** in the device's iCloud or computer backup. That is the only automatic recovery path when someone moves to a new iPhone. iOS backups are controlled by the user and encrypted by Apple, and with Advanced Data Protection iCloud Backup is end-to-end encrypted. Sanoe itself never writes personal data to iCloud or CloudKit (§14).
 
 **Risk:** App Review Guideline 5.1.3(ii) is quoted as saying apps "may not store personal health information in iCloud". Its scope for user-controlled device backups is unclear; developers have asked about it publicly without an official answer. Before release (P11), ask App Review through App Review contact or Developer Technical Support whether (a) including the primary store in device backups and (b) letting the user save the archive to iCloud Drive themselves comply.
 
@@ -67,9 +67,9 @@ The tradeoff: after the first unlock, data in the first row is readable while th
   - an optional `photos/` folder.
 - **File:** extension `.sanoebackup`, with an exported UTType `com.lycheecorp.sanoe.backup` conforming to `public.data`.
 - **Integrity:** AEA authenticates every segment, so tampering, corruption and truncation are rejected (measured, below). The manifest hashes add a check after extraction. As §13 requires, the archive does not try to stop its owner from editing it.
-- **Passphrase (Owner decision):**
+- **Passphrase (owner accepted 2026-11-29):**
   - AEA's scrypt profile accepts **20–256 UTF-8 bytes**. Shorter passwords are rejected, and the limit is undocumented (measured, below).
-  - Proposed: offer a generated passphrase of 5–6 words by default, and allow the user's own passphrase only if it is at least 20 characters.
+  - Offer a generated passphrase of 5–6 words by default, and allow the user's own passphrase only if it is at least 20 characters.
   - Normalize the passphrase to Unicode NFC so the same passphrase typed on different keyboards still matches.
   - The passphrase is never stored or sent anywhere. Losing it means the archive cannot be recovered, and the UI must say so.
 - **Open security item:** the Swift API doesn't expose the scrypt cost, and the 8 MiB timing suggests the default cost is modest. A security review must judge the cost against offline guessing, and the timing must be measured on a device before launch.
