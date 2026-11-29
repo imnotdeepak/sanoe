@@ -1,6 +1,6 @@
 # ADR 0004: Minimum iOS version (P0.10)
 
-- **Status:** Proposed. The owner decides at the P0-A gate.
+- **Status:** Accepted by the owner on 2026-11-29.
 - **Owner:** Product owner (LycheeCorp)
 - **Date:** 2026-11-29
 - **Blueprint:** §11 (minimum OS open; no dual visual implementation without an ADR), §8 (HealthKit types), §9 (widgets), §15 (oldest-device baseline), §17 (P0.10)
@@ -45,11 +45,11 @@ What Sanoe needs is all available on iOS 18 as well: the `Tab` API, `@Observable
 2. **iOS 26.0+ (recommended).** One visual system, Medications API available, CI matches the shipped image, and the oldest baseline device is A13. Loses the three 2018 models and users who stay on iOS 18.
 3. **iOS 27.0+.** Rejected for now: it is only two months old, no adoption data exists, and it adds nothing the blueprint needs. Revisit only if launch slips past iOS 28.
 
-## Decision (proposed)
+## Decision
 
 Set the minimum to **iOS 26.0** for the app and widget. Before release (P11), re-check Apple's latest adoption figures. Keep iOS 26.0 unless the iOS 26-or-later share among recent iPhones is clearly below the usual level for a launch.
 
-If the owner accepts:
+Follow-up work:
 - Change `IPHONEOS_DEPLOYMENT_TARGET` from 18.0 to 26.0 on all four targets in one small change, after the P0.3 branch merges so the project file isn't edited in two places.
 - Remove availability guards that the new floor makes unnecessary, and update ADR 0002's provisional note.
 - Run the §15 oldest-device baseline (P0.15) on an iPhone 11 or iPhone SE (2nd gen) on iOS 26.

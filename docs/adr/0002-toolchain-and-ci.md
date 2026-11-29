@@ -19,7 +19,7 @@ P0.2 needs native Xcode targets, a provisional app and widget shell, a backend s
 | Language | Swift 6 language mode. The app target uses Xcode's defaults of MainActor default isolation and approachable concurrency; the widget and test targets are nonisolated by default |
 | Targets | `Sanoe` (app), `SanoeWidgetsExtension`, `SanoeTests` (Swift Testing), `SanoeUITests` (XCTest UI), all with ADR 0001 bundle IDs |
 | Platform | iPhone only (`TARGETED_DEVICE_FAMILY = 1`), iOS SDK only |
-| Deployment target | iOS 18.0 on every target, **provisional** until the P0.10 ADR |
+| Deployment target | iOS 18.0 on every target for now. ADR 0004 sets the minimum to iOS 26.0; the targets change after the P0.3 branch merges |
 | Layout | §11 proposed layout: `ios/Sanoe/App`, `ios/Widgets`, `ios/Tests/Unit`, `ios/Tests/UI` |
 | Scheme | Shared `Sanoe` scheme runs unit and UI tests; UI tests run serially |
 | Swift lint | `swift-format` bundled with the Xcode toolchain (`ios/.swift-format`), no third-party linter |
@@ -45,7 +45,7 @@ Dependency policy: exact versions, and only releases published at least about tw
 
 ## Not decided here
 
-- Minimum iOS version: P0.10. iOS 18 compatibility is **unverified**. No iOS 18 simulator runtime is installed locally, and the `xcode-27` CI image has only iOS 27 runtimes.
+- Minimum iOS version: decided in ADR 0004 (iOS 26.0). No iOS 26 simulator runtime is on the `xcode-27` CI image, which has only iOS 27 runtimes; iOS 26.5 is installed locally.
 - Entitlements and capabilities (App Groups, HealthKit, App Attest): added by the P0.6 and P0.7 spikes.
 - Signing team: the owner sets `DEVELOPMENT_TEAM` in Xcode for device builds; simulator builds and CI need none.
 - Synthetic fixtures: delivered with the P0.3 schema prototype (`ios/Tests/Unit/Persistence/Fixtures/`, seeded generator and committed manifest; ADR 0003).
