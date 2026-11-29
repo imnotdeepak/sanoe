@@ -1,0 +1,36 @@
+# Planning blueprint (docs/00–19): kept local, never pushed
+docs/[0-9][0-9]_*.md
+
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Backend (Node, Cloudflare Wrangler)
+node_modules/
+.wrangler/
+.dev.vars
+dist/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Secrets and signing material: never commit
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.cer
+*.mobileprovision

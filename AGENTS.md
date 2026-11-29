@@ -1,0 +1,14 @@
+# AGENTS.md — Sanoe coding-agent guidance
+
+Permanent guidance for coding agents working in this repository. This is the only copy. The blueprint index is `docs/00_MASTER_BLUEPRINT.md`; the decision log is in `docs/19_DECISION_LOG.md`.
+
+1. Read `docs/00_MASTER_BLUEPRINT.md` and the section files for your phase in full before implementing, including the relevant phase and P0 gate stage in `docs/17_ROADMAP.md`. Treat approved requirements as authoritative and proposed details as defaults subject to validation. Do not silently invent new scope, change product behavior or relax performance requirements.
+2. Use Swift/SwiftUI, Apple frameworks, local-first data, minimal dependencies and a small backend. No unnecessary abstractions, external SDKs, whole-history recomputation, continuous background polling or network-blocked startup.
+3. Keep UI, domain calculations, persistence and integration boundaries explicit. Reuse tracker primitives; specialize only when necessary. Do not duplicate business rules in views, widgets or server. Complete the water vertical slice before broad implementation; enforce §3 launch depth.
+4. Preserve data integrity: stable IDs, canonical units, versioned schemas/goal revisions, idempotent writes, atomic/durable updates, safe migrations. Never destroy user data to fix a migration. Preserve read/export/restore access after subscription expiry; honor the P0 backup/storage ADR.
+5. Treat missing evidence as unknown, do not invent measurements or claim a goal score is medical health. Avoid punitive or unsafe incentives. Sensitive trackers and notifications require privacy-conscious defaults.
+6. Protect secrets and sensitive data. Do not add cloud sync, upload health history, enable analytics collection or use real user health records in development without explicit review and approval. Cloud AI scans require consent and provider diligence.
+7. Write and run tests for each behavior and regression, profile critical paths, record actual commands/results and disclose blockers. Do not claim implementation, performance or integration success without evidence.
+8. Use small changes, isolated worktrees/branches and interface ownership. Shared contract changes require review, migration plan and dependent tests. Record ADRs and decision changes. Keep the blueprint files consistent; each requirement lives in exactly one file.
+9. Build only the current authorized phase; avoid speculative features. Deferred visual identity/onboarding may use provisional accessible UI but not final brand decisions. Do not implement Ask Sanoe or standalone watchOS app at launch.
+10. Never commit keys, deploy production services, make paid API calls with uncontrolled spend, or publish the repository without appropriate configuration/authorization. Use mocks or bounded approved test credentials. Report actual remaining work at each gate.
