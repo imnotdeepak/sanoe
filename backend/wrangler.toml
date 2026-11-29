@@ -1,0 +1,7 @@
+# Sanoe minimal cloud API (§13). Local development only for now: no account,
+# routes or bindings are configured, and nothing is deployed (AGENTS.md rule 10).
+name = "sanoe-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false

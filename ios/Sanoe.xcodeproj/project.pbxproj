@@ -1,0 +1,761 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		008866FF30BCCE50003FB289 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 008866FE30BCCE50003FB289 /* WidgetKit.framework */; };
+		0088670130BCCE50003FB289 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0088670030BCCE50003FB289 /* SwiftUI.framework */; };
+		0088670C30BCCE51003FB289 /* SanoeWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 008866FC30BCCE50003FB289 /* SanoeWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		008866DE30BCCE32003FB289 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 008866C830BCCE2F003FB289 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 008866CF30BCCE30003FB289;
+			remoteInfo = Sanoe;
+		};
+		008866E830BCCE32003FB289 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 008866C830BCCE2F003FB289 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 008866CF30BCCE30003FB289;
+			remoteInfo = Sanoe;
+		};
+		0088670A30BCCE51003FB289 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 008866C830BCCE2F003FB289 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 008866FB30BCCE50003FB289;
+			remoteInfo = SanoeWidgetsExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0088671130BCCE51003FB289 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				0088670C30BCCE51003FB289 /* SanoeWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		008866D030BCCE30003FB289 /* Sanoe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sanoe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		008866DD30BCCE32003FB289 /* SanoeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SanoeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		008866E730BCCE32003FB289 /* SanoeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SanoeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		008866FC30BCCE50003FB289 /* SanoeWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SanoeWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		008866FE30BCCE50003FB289 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		0088670030BCCE50003FB289 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0088670D30BCCE51003FB289 /* Exceptions for "Widgets" folder in "SanoeWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 008866FB30BCCE50003FB289 /* SanoeWidgetsExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		008866D230BCCE30003FB289 /* Sanoe */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sanoe;
+			sourceTree = "<group>";
+		};
+		008866E030BCCE32003FB289 /* Unit */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Unit;
+			sourceTree = "<group>";
+		};
+		008866EA30BCCE32003FB289 /* UI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UI;
+			sourceTree = "<group>";
+		};
+		0088670230BCCE50003FB289 /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0088670D30BCCE51003FB289 /* Exceptions for "Widgets" folder in "SanoeWidgetsExtension" target */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		008866CD30BCCE30003FB289 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		008866DA30BCCE32003FB289 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		008866E430BCCE32003FB289 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		008866F930BCCE50003FB289 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				0088670130BCCE50003FB289 /* SwiftUI.framework in Frameworks */,
+				008866FF30BCCE50003FB289 /* WidgetKit.framework in Frameworks */,
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		008866C730BCCE2F003FB289 = {
+			isa = PBXGroup;
+			children = (
+				008866D230BCCE30003FB289 /* Sanoe */,
+				0088670230BCCE50003FB289 /* Widgets */,
+				008866FD30BCCE50003FB289 /* Frameworks */,
+				008866D130BCCE30003FB289 /* Products */,
+				0088673930BCD139003FB289 /* Tests */,
+			);
+			sourceTree = "<group>";
+		};
+		008866D130BCCE30003FB289 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				008866D030BCCE30003FB289 /* Sanoe.app */,
+				008866DD30BCCE32003FB289 /* SanoeTests.xctest */,
+				008866E730BCCE32003FB289 /* SanoeUITests.xctest */,
+				008866FC30BCCE50003FB289 /* SanoeWidgetsExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		008866FD30BCCE50003FB289 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				008866FE30BCCE50003FB289 /* WidgetKit.framework */,
+				0088670030BCCE50003FB289 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		0088673930BCD139003FB289 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				008866E030BCCE32003FB289 /* Unit */,
+				008866EA30BCCE32003FB289 /* UI */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		008866CF30BCCE30003FB289 /* Sanoe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 008866EF30BCCE32003FB289 /* Build configuration list for PBXNativeTarget "Sanoe" */;
+			buildPhases = (
+				008866CC30BCCE30003FB289 /* Sources */,
+				008866CD30BCCE30003FB289 /* Frameworks */,
+				008866CE30BCCE30003FB289 /* Resources */,
+				0088671130BCCE51003FB289 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0088670B30BCCE51003FB289 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				008866D230BCCE30003FB289 /* Sanoe */,
+			);
+			name = Sanoe;
+			productName = Sanoe;
+			productReference = 008866D030BCCE30003FB289 /* Sanoe.app */;
+			productType = "com.apple.product-type.application";
+		};
+		008866DC30BCCE32003FB289 /* SanoeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 008866F230BCCE32003FB289 /* Build configuration list for PBXNativeTarget "SanoeTests" */;
+			buildPhases = (
+				008866D930BCCE32003FB289 /* Sources */,
+				008866DA30BCCE32003FB289 /* Frameworks */,
+				008866DB30BCCE32003FB289 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				008866DF30BCCE32003FB289 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				008866E030BCCE32003FB289 /* Unit */,
+			);
+			name = SanoeTests;
+			productName = SanoeTests;
+			productReference = 008866DD30BCCE32003FB289 /* SanoeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		008866E630BCCE32003FB289 /* SanoeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 008866F530BCCE32003FB289 /* Build configuration list for PBXNativeTarget "SanoeUITests" */;
+			buildPhases = (
+				008866E330BCCE32003FB289 /* Sources */,
+				008866E430BCCE32003FB289 /* Frameworks */,
+				008866E530BCCE32003FB289 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				008866E930BCCE32003FB289 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				008866EA30BCCE32003FB289 /* UI */,
+			);
+			name = SanoeUITests;
+			productName = SanoeUITests;
+			productReference = 008866E730BCCE32003FB289 /* SanoeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		008866FB30BCCE50003FB289 /* SanoeWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0088670E30BCCE51003FB289 /* Build configuration list for PBXNativeTarget "SanoeWidgetsExtension" */;
+			buildPhases = (
+				008866F830BCCE50003FB289 /* Sources */,
+				008866F930BCCE50003FB289 /* Frameworks */,
+				008866FA30BCCE50003FB289 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				0088670230BCCE50003FB289 /* Widgets */,
+			);
+			name = SanoeWidgetsExtension;
+			productName = SanoeWidgetsExtension;
+			productReference = 008866FC30BCCE50003FB289 /* SanoeWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		008866C830BCCE2F003FB289 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					008866CF30BCCE30003FB289 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					008866DC30BCCE32003FB289 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 008866CF30BCCE30003FB289;
+					};
+					008866E630BCCE32003FB289 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 008866CF30BCCE30003FB289;
+					};
+					008866FB30BCCE50003FB289 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 008866CB30BCCE2F003FB289 /* Build configuration list for PBXProject "Sanoe" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 008866C730BCCE2F003FB289;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 008866D130BCCE30003FB289 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				008866CF30BCCE30003FB289 /* Sanoe */,
+				008866DC30BCCE32003FB289 /* SanoeTests */,
+				008866E630BCCE32003FB289 /* SanoeUITests */,
+				008866FB30BCCE50003FB289 /* SanoeWidgetsExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		008866CE30BCCE30003FB289 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		008866DB30BCCE32003FB289 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		008866E530BCCE32003FB289 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		008866FA30BCCE50003FB289 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		008866CC30BCCE30003FB289 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		008866D930BCCE32003FB289 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		008866E330BCCE32003FB289 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		008866F830BCCE50003FB289 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		008866DF30BCCE32003FB289 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 008866CF30BCCE30003FB289 /* Sanoe */;
+			targetProxy = 008866DE30BCCE32003FB289 /* PBXContainerItemProxy */;
+		};
+		008866E930BCCE32003FB289 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 008866CF30BCCE30003FB289 /* Sanoe */;
+			targetProxy = 008866E830BCCE32003FB289 /* PBXContainerItemProxy */;
+		};
+		0088670B30BCCE51003FB289 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 008866FB30BCCE50003FB289 /* SanoeWidgetsExtension */;
+			targetProxy = 0088670A30BCCE51003FB289 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		008866ED30BCCE32003FB289 /* Debug configuration for PBXProject "Sanoe" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		008866EE30BCCE32003FB289 /* Release configuration for PBXProject "Sanoe" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		008866F030BCCE32003FB289 /* Debug configuration for PBXNativeTarget "Sanoe" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Sanoe;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		008866F130BCCE32003FB289 /* Release configuration for PBXNativeTarget "Sanoe" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Sanoe;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		008866F330BCCE32003FB289 /* Debug configuration for PBXNativeTarget "SanoeTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sanoe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sanoe";
+			};
+			name = Debug;
+		};
+		008866F430BCCE32003FB289 /* Release configuration for PBXNativeTarget "SanoeTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sanoe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sanoe";
+			};
+			name = Release;
+		};
+		008866F630BCCE32003FB289 /* Debug configuration for PBXNativeTarget "SanoeUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Sanoe;
+			};
+			name = Debug;
+		};
+		008866F730BCCE32003FB289 /* Release configuration for PBXNativeTarget "SanoeUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Sanoe;
+			};
+			name = Release;
+		};
+		0088670F30BCCE51003FB289 /* Debug configuration for PBXNativeTarget "SanoeWidgetsExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sanoe Widgets";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		0088671030BCCE51003FB289 /* Release configuration for PBXNativeTarget "SanoeWidgetsExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sanoe Widgets";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lycheecorp.sanoe.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		008866CB30BCCE2F003FB289 /* Build configuration list for PBXProject "Sanoe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				008866ED30BCCE32003FB289 /* Debug configuration for PBXProject "Sanoe" */,
+				008866EE30BCCE32003FB289 /* Release configuration for PBXProject "Sanoe" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		008866EF30BCCE32003FB289 /* Build configuration list for PBXNativeTarget "Sanoe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				008866F030BCCE32003FB289 /* Debug configuration for PBXNativeTarget "Sanoe" */,
+				008866F130BCCE32003FB289 /* Release configuration for PBXNativeTarget "Sanoe" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		008866F230BCCE32003FB289 /* Build configuration list for PBXNativeTarget "SanoeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				008866F330BCCE32003FB289 /* Debug configuration for PBXNativeTarget "SanoeTests" */,
+				008866F430BCCE32003FB289 /* Release configuration for PBXNativeTarget "SanoeTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		008866F530BCCE32003FB289 /* Build configuration list for PBXNativeTarget "SanoeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				008866F630BCCE32003FB289 /* Debug configuration for PBXNativeTarget "SanoeUITests" */,
+				008866F730BCCE32003FB289 /* Release configuration for PBXNativeTarget "SanoeUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		0088670E30BCCE51003FB289 /* Build configuration list for PBXNativeTarget "SanoeWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0088670F30BCCE51003FB289 /* Debug configuration for PBXNativeTarget "SanoeWidgetsExtension" */,
+				0088671030BCCE51003FB289 /* Release configuration for PBXNativeTarget "SanoeWidgetsExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 008866C830BCCE2F003FB289 /* Project object */;
+	validationLevel = 1;
+}

@@ -1,0 +1,58 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".xcode-version"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".xcode-version"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint, build and test
+    # GitHub's Xcode 27 image (macOS 27). The standard macos-26 image tops out at Xcode 26.x.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select the Xcode pinned in .xcode-version
+        run: |
+          version="$(tr -d '[:space:]' < .xcode-version)"
+          app="/Applications/Xcode_${version}.app"
+          if [[ ! -d "$app" ]]; then
+            echo "::error::Xcode ${version} (from .xcode-version) is not installed on this runner. Expected ${app}."
+            echo "Installed:"; ls -d /Applications/Xcode*.app
+            exit 1
+          fi
+          sudo xcode-select --switch "${app}/Contents/Developer"
+          xcodebuild -version
+
+      - name: Lint Swift
+        run: ios/scripts/lint.sh
+
+      - name: Build and test
+        run: ios/scripts/test.sh
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-test-results
+          path: ios/build/TestResults.xcresult
+          retention-days: 7

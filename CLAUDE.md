@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Sanoe is a native iPhone health and wellness app (Swift/SwiftUI, local-first) with a small Cloudflare Workers backend. Nothing is implemented yet.
+Sanoe is a native iPhone health and wellness app (Swift/SwiftUI, local-first) with a small Cloudflare Workers backend. Only P0.2 scaffolding exists so far: a provisional four-tab app and widget shell, a `/health` backend skeleton and CI (`docs/adr/0002-toolchain-and-ci.md`).
 
 ## Source of truth
 
@@ -25,4 +25,19 @@ HealthKit, widget, lock-state, App Attest and performance checks need a physical
 
 ## Commands
 
-Not set up yet. P0.2 must replace this section with the exact build, test, lint and run commands for the iOS app and the backend.
+Run these from the repository root unless noted. CI runs the same scripts (`.github/workflows/`).
+
+**iOS** (Xcode version pinned in `.xcode-version`; project `ios/Sanoe.xcodeproj`, scheme `Sanoe`)
+
+- Lint Swift: `ios/scripts/lint.sh` (add `--fix` to reformat with swift-format first)
+- Build and run unit and UI tests: `ios/scripts/test.sh`. It picks the newest available iPhone simulator; set `SANOE_SIMULATOR_ID=<udid>` to choose one. The result bundle goes to `ios/build/TestResults.xcresult`.
+- Build only: `xcodebuild -project ios/Sanoe.xcodeproj -scheme Sanoe -destination 'generic/platform=iOS Simulator' build`
+- Run the app: open `ios/Sanoe.xcodeproj` in Xcode and run the `Sanoe` scheme on a simulator. Device runs need the owner's signing team.
+- Source folders (`ios/Sanoe`, `ios/Widgets`, `ios/Tests/Unit`, `ios/Tests/UI`) are synchronized with their targets: add files to the folder and they join the target with no project edit.
+
+**Backend** (run in `backend/`; Node version in `backend/.nvmrc`)
+
+- Install: `npm ci`
+- Lint, typecheck, test: `npm run lint`, `npm run typecheck`, `npm test`, or all three with `npm run check`. Format with `npm run lint:fix`.
+- Local server: `npm run dev` (Wrangler, local only). Never deploy (AGENTS.md rule 10).
+- Add dependencies only as exact versions at least about two weeks old: `npm install --save-exact --before=<YYYY-MM-DD> <pkg>@<version>`.
