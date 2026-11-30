@@ -1,6 +1,6 @@
 # ADR 0007: Water vertical slice contracts and P1 acceptance checklist (P0.14, P0-A part)
 
-- **Status:** Proposed. **Owner** decisions are marked below. The storage-specific parts wait for P0.3 (store choice) and P0.7 (widget write strategy).
+- **Status:** Accepted by the owner on 2026-11-29, including all five owner decisions in §5 as proposed. The storage-specific parts wait for P0.3 (store choice) and P0.7 (widget write strategy).
 - **Owner:** Product owner (LycheeCorp)
 - **Date:** 2026-11-29
 - **Blueprint:** §17 (P1 and the P0-A part of P0.14), §2, §3 (#8 Water), §4, §5, §8, §9, §10, §12, §13, §14, §15, §18. Related ADRs: 0004 (minimum iOS), 0005 (backup), 0006 (water goal safety)
@@ -49,7 +49,7 @@ These are logical contracts. Field types are canonical, and how they map onto th
 |---|---|
 | `WaterTracker` | Stable `trackerID` (UUID); enabled or archived; pinned to Today; display unit; quick-add presets; source preference (§2.5); reminder rule IDs |
 | `WaterEntry` | `entryID` (UUID, never reused); `trackerID`; `amountML` (Double, canonical, validated by `WaterGoalPolicy.validateEntry`); `enteredUnit` (for display only); `occurredAt` (UTC instant); `localDay` (ISO date) and `timeZoneID` taken when the drink happened (§4); `origin` (`app`, `widget`, `notification`, `restore`); `operationID` (UUID, unique); `revision` (Int, starts at 1); `createdAt`, `updatedAt`; `deletedAt` (tombstone, kept so HealthKit deletes and backup merges work) |
-| `WaterGoal` + `WaterGoalRevision` | `goalID`; immutable revisions holding `targetML`, `role` (primary, supporting or observation), schedule (P1: daily or selected weekdays), `effectiveFromLocalDay`, `policyVersion` and the stored `GoalValidation` result (ADR 0006). Edits create a new revision. A role change takes effect the next local day (§4); a target or schedule change also takes effect the next local day (**Owner**, decision 5). Past days keep their original revision |
+| `WaterGoal` + `WaterGoalRevision` | `goalID`; immutable revisions holding `targetML`, `role` (primary, supporting or observation), schedule (P1: daily or selected weekdays), `effectiveFromLocalDay`, `policyVersion` and the stored `GoalValidation` result (ADR 0006). Edits create a new revision. A role change takes effect the next local day (§4); a target or schedule change also takes effect the next local day (owner accepted, decision 5). Past days keep their original revision |
 | `DailyWaterSummary` (derived) | Key `trackerID` + `localDay`. Holds `sanoeTotalML`, `importedTotalML`, `totalML` (by source policy), entry count, the goal revision used, `completion` (nil when not scoreable), task state, `algorithmVersion`, `updatedAt`. Not a source of truth: it can always be rebuilt from entries and imports |
 | `HealthKitWaterSample` (cache store) | HealthKit sample UUID, source bundle ID, amount in ml, start and end instants, local day, sync identifier and version if present. Lives in the backup-excluded HealthKit cache store (ADR 0005) |
 | `WaterExportLink` | `entryID`, `revision`, HealthKit sample UUID, state (`pending`, `exported`, `deletePending`, `deleted`, `failed`). Lives in the primary store and can be rebuilt from sync metadata (§8) |
@@ -94,7 +94,7 @@ A role change takes effect the next local day. Supporting and observation goals 
 
 - **Type:** `dietaryWater` only. Ask for read and write permission when the user turns on HealthKit for water, not at first launch (§8).
 - **Export:** happens after the durable commit, from a durable outbox. Each sample carries `HKMetadataKeySyncIdentifier = entryID` and `HKMetadataKeySyncVersion = revision`, so an edit replaces the sample instead of duplicating it. A delete removes only the Sanoe-owned sample. Retries are idempotent. No export happens while access is lapsed.
-- **Import:** anchored query for inserts and deletes, with the checkpoint saved only after a durable import transaction. Import only a bounded range: today plus 30 days on first enable (**Owner**: proposed range), and older history on demand.
+- **Import:** anchored query for inserts and deletes, with the checkpoint saved only after a durable import transaction. Import only a bounded range: today plus 30 days on first enable (owner accepted), and older history on demand.
 - **Duplicates:** samples from Sanoe's own bundle, or carrying a Sanoe sync identifier, are never imported as new water. Samples from other apps are added to the day. The same drink logged in two apps can't be detected, so the water detail screen shows totals per source.
 - **Source preference** (per tracker; **Owner**: default): `Sanoe + other Health sources` (proposed default) or `Sanoe only`.
 - **No-data handling:** separate states for available, pending, stale, unavailable and manual-only. Never claim read access was denied. After 3 scheduled days with expected but missing data, offer troubleshooting, manual entry or pausing (§8).
@@ -103,7 +103,7 @@ A role change takes effect the next local day. Supporting and observation goals 
 
 - **Quick-add:** buttons of +150, +250 and +500 ml by default (§9), configurable, and shown in the user's unit. Each tap creates a new `operationID` and calls `logWater` with origin `widget`, through the strategy P0.7 picks: either direct shared-store writes or a durable App Group command inbox. The widget then requests a timeline reload.
 - **Snapshot:** published atomically and holding only today's total, target, completion, display unit, timestamp, entitlement display state and snapshot version.
-- **Lock screen:** water values stay hidden until the user opts in per metric (**Owner**: proposed default, following §9).
+- **Lock screen:** water values stay hidden until the user opts in per metric (owner accepted, following §9).
 - **Lapsed access:** no logging, and the last snapshot is labeled historical (§13).
 
 ### 2.7 Reminder
@@ -164,10 +164,10 @@ P1 passes only when every row has recorded evidence in `docs/test-reports/`, and
 - **P0.15:** device baseline numbers for A20.
 - **Before P1 ships:** the qualified review of the ADR 0006 water limits.
 
-## 5. Owner decisions
+## 5. Owner decisions (accepted 2026-11-29)
 
-1. HealthKit first-import range: today plus 30 days (proposed).
-2. Default source preference: Sanoe plus other Health sources (proposed).
-3. Lock-screen widget values: hidden until the user opts in (proposed).
+1. HealthKit first-import range: today plus 30 days.
+2. Default source preference: Sanoe plus other Health sources.
+3. Lock-screen widget values: hidden until the user opts in.
 4. Quick-add defaults: +150, +250 and +500 ml (from §9).
-5. When a target or schedule change takes effect: the next local day, like role changes (proposed), so today's progress never shifts under the user. The alternative is applying it to today when today isn't settled yet.
+5. When a target or schedule change takes effect: the next local day, like role changes, so today's progress never shifts under the user. The alternative is applying it to today when today isn't settled yet.
