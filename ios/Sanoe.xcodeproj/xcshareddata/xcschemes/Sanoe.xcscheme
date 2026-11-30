@@ -36,6 +36,9 @@
          <TestPlanReference
             reference = "container:SanoeBenchmarks.xctestplan">
          </TestPlanReference>
+         <TestPlanReference
+            reference = "container:SanoePerformance.xctestplan">
+         </TestPlanReference>
       </TestPlans>
    </TestAction>
    <LaunchAction
