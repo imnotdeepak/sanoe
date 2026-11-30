@@ -1,6 +1,6 @@
 # ADR 0003: Local persistence framework (P0.3)
 
-- **Status:** Proposed. The owner accepts or changes it at the P0-A gate.
+- **Status:** Accepted by the owner on 2026-11-29.
 - **Owner:** Product owner (LycheeCorp)
 - **Date:** 2026-11-29
 - **Blueprint:** §12 (persistence contracts and the SwiftData vs Core Data gate), §14 (two stores, backup exclusion), §15 (performance), §9 and §17 (P0.3, P0.7)
@@ -48,7 +48,7 @@ P0.3 built the same prototype schema and write rules in both frameworks (`ios/Sh
 | Today (all trackers' summaries) plus HealthKit cache totals, p50 | 0.20–0.24 ms | 0.66–0.80 ms |
 | Whole-history recompute (repair only) | 0.19–0.26 s | 2.1 s |
 | 100k import in 1,000-entry transactions | 15.0–15.8 s | 42.2 s |
-| Peak memory: workload / migration of a 100k store | 78 / 79–81 MB | **292–293 / 299–303 MB** |
+| Peak memory: workload / migration of a 100k store | 78 / 79–81 MB; the optional `NSBatchInsertRequest` phase peaked higher, at 149.9–151.3 MB | **292–293 / 299–303 MB** |
 | v1→v2 migration of 100k entries, p50 | 12.8–14.5 s | 15.8–17.9 s |
 | Store file protection class | Per store (`NSPersistentStoreFileProtectionKey`) | No API; only a directory-level workaround |
 | SQL aggregation (SUM/COUNT GROUP BY) | Yes (4.5–6.3 ms for 365 days) | No; fetches rows and sums in Swift |
