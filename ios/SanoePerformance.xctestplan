@@ -1,0 +1,33 @@
+{
+  "configurations" : [
+    {
+      "id" : "C1E5A0B4-2F7D-4A86-9E3B-7D4C1F25B815",
+      "name" : "Performance",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "environmentVariableEntries" : [
+      {
+        "key" : "SANOE_BENCHMARK",
+        "value" : "1"
+      }
+    ]
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "selectedTests" : [
+        "LaunchPerformanceUITests"
+      ],
+      "target" : {
+        "containerPath" : "container:Sanoe.xcodeproj",
+        "identifier" : "008866E630BCCE32003FB289",
+        "name" : "SanoeUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
