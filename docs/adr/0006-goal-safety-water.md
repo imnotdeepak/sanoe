@@ -1,6 +1,6 @@
 # ADR 0006: Goal safety and validation policy, water and quantity rules (P0.11, P0-A part)
 
-- **Status:** Proposed. The limits in §3 below are provisional product guardrails. A qualified reviewer must approve them before P1 ships, and **Owner** decisions are marked below.
+- **Status:** Accepted by the owner on 2026-11-29, including the owner decisions (default target, default role, fluid-restriction setting) as proposed. The numeric limits in §3 and §5 stay provisional: a qualified reviewer must approve them before P1 ships.
 - **Owner:** Product owner (LycheeCorp)
 - **Date:** 2026-11-29
 - **Blueprint:** §4 (goal types, roles, safety validation), §5 (score caps), §3 (water tracker), §10 (pacing reminders), §12 (goal revisions), §17 (P0.11, P0-A scope)
@@ -59,8 +59,8 @@ Why these numbers (sources below):
 ### 5. Scoring and reminders (rules P1 must follow)
 
 - Completion stops at 100%; there's no credit above the target (§5). A met target earns the same as any other met primary goal.
-- Water is never automatically promoted to a primary goal (§4). The default role is an **Owner** decision for P1 setup; this ADR proposes offering primary but letting the user choose.
-- **Default target (Owner decision):** setup must not present a number as a recommendation. Proposed: an editable starting value of 2,000 ml (about 68 fl oz), labeled "starting point, change it to suit you", with no clinical wording.
+- Water is never automatically promoted to a primary goal (§4). Setup offers water as a primary goal, but the user chooses (owner accepted 2026-11-29).
+- **Default target (owner accepted 2026-11-29):** setup must not present a number as a recommendation. It shows an editable starting value of 2,000 ml (about 68 fl oz), labeled "starting point, change it to suit you", with no clinical wording.
 - **Pacing reminders (§10):**
   - never suggest drinking more than 500 ml in one reminder, or catching up on the day's shortfall all at once;
   - no reminders in the last hour before the user's set bedtime or quiet hours;
@@ -70,7 +70,7 @@ Why these numbers (sources below):
 ### 6. Age and contraindications
 
 - Sanoe collects no age, sex, weight or medical conditions for water goals, and the limits do not vary by person. Personalized targets would need data and review that V1 doesn't have.
-- Proposed (**Owner** decision): add a setting "I've been told to limit fluids" that turns off water warnings and pacing reminders, makes water goals logging-only by default, and keeps the user's target as an observation. It stores nothing beyond the flag, which stays on the device and is included in the backup archive.
+- Owner accepted 2026-11-29: add a setting "I've been told to limit fluids" that turns off water warnings and pacing reminders, makes water goals logging-only by default, and keeps the user's target as an observation. It stores nothing beyond the flag, which stays on the device and is included in the backup archive.
 - Age eligibility comes from P0.12 (markets). EFSA treats people aged 14 and over as adults for water. Users under 14 are not supported unless P0.12 changes that.
 
 ## Implementation
