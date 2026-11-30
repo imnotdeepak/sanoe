@@ -13,6 +13,13 @@ struct TabPlaceholderView: View {
             }
         } description: {
             Text(message)
+        } actions: {
+            #if DEBUG
+                if tab == .profile {
+                    // P0.6 spike, debug builds only.
+                    NavigationLink("HealthKit water test") { HealthKitWaterSpikeView() }
+                }
+            #endif
         }
         .navigationTitle(Text(tab.title))
     }
