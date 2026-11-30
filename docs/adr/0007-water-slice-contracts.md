@@ -96,7 +96,7 @@ A role change takes effect the next local day. Supporting and observation goals 
 - **Export:** happens after the durable commit, from a durable outbox. Each sample carries `HKMetadataKeySyncIdentifier = entryID` and `HKMetadataKeySyncVersion = revision`, so an edit replaces the sample instead of duplicating it. A delete removes only the Sanoe-owned sample. Retries are idempotent. No export happens while access is lapsed.
 - **Import:** anchored query for inserts and deletes, with the checkpoint saved only after a durable import transaction. Import only a bounded range: today plus 30 days on first enable (owner accepted), and older history on demand.
 - **Duplicates:** samples from Sanoe's own bundle, or carrying a Sanoe sync identifier, are never imported as new water. Samples from other apps are added to the day. The same drink logged in two apps can't be detected, so the water detail screen shows totals per source.
-- **Source preference** (per tracker; **Owner**: default): `Sanoe + other Health sources` (proposed default) or `Sanoe only`.
+- **Source preference** (per tracker): `Sanoe + other Health sources` (default, owner accepted) or `Sanoe only`.
 - **No-data handling:** separate states for available, pending, stale, unavailable and manual-only. Never claim read access was denied. After 3 scheduled days with expected but missing data, offer troubleshooting, manual entry or pausing (§8).
 
 ### 2.6 Widget (the write strategy comes from P0.7)
@@ -170,4 +170,4 @@ P1 passes only when every row has recorded evidence in `docs/test-reports/`, and
 2. Default source preference: Sanoe plus other Health sources.
 3. Lock-screen widget values: hidden until the user opts in.
 4. Quick-add defaults: +150, +250 and +500 ml (from §9).
-5. When a target or schedule change takes effect: the next local day, like role changes, so today's progress never shifts under the user. The alternative is applying it to today when today isn't settled yet.
+5. When a target or schedule change takes effect: the next local day, like role changes, so today's progress never shifts under the user. Alternative considered: applying it to today when today isn't settled yet.
