@@ -405,6 +405,22 @@ struct PrototypeStoreContractTests {
         try await cache.close()
         try await primary.close()
     }
+
+    /// §12 "indexes aligned with actual queries": the indexes behind the day, range, Today and goal
+    /// lookups exist in SQLite, read from the store file itself.
+    @Test(arguments: PersistenceFramework.allCases)
+    func storesHaveTheIndexesTheQueriesUse(_ framework: PersistenceFramework) async throws {
+        let layout = try TestStores.temporaryLayout("indexes")
+        defer { TestStores.remove(layout) }
+        try await TestStores.open(framework, layout).close()
+        try await PrototypeStores.openHealthCache(framework, layout: layout).close()
+        let primary = SQLiteInspector.indexes(layout.primaryStoreURL(framework)).joined(separator: "\n")
+        let cache = SQLiteInspector.indexes(layout.healthCacheStoreURL(framework)).joined(separator: "\n")
+        #expect(primary.contains("ON ZTRACKERENTRY (ZTRACKERID COLLATE BINARY ASC, ZLOCALDAY COLLATE BINARY ASC)"))
+        #expect(primary.contains("ON ZDAILYSUMMARY (ZLOCALDAY COLLATE BINARY ASC)"))
+        #expect(primary.contains("ON ZGOALREVISION (ZGOALID COLLATE BINARY ASC, ZEFFECTIVEDAY COLLATE BINARY ASC)"))
+        #expect(cache.contains("ON ZHEALTHSAMPLE (ZTYPEID COLLATE BINARY ASC, ZLOCALDAY COLLATE BINARY ASC)"))
+    }
 }
 
 struct LocalDayTests {

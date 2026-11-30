@@ -72,7 +72,6 @@ nonisolated enum CoreDataModels {
         ]
         let goalRevision = entity("GoalRevision", className: className("CDGoalRevision"), goalRevisionAttributes)
         goalRevision.uniquenessConstraints = [["revisionID"], ["goalID", "revision"], ["operationID"]]
-        goalRevision.indexes = [index("byGoalEffectiveDay", [goalRevisionAttributes[1], goalRevisionAttributes[8]])]
 
         let toTracker = NSRelationshipDescription()
         toTracker.name = "tracker"
@@ -92,6 +91,8 @@ nonisolated enum CoreDataModels {
         toGoalRevisions.inverseRelationship = toTracker
         goalRevision.properties.append(toTracker)
         tracker.properties.append(toGoalRevisions)
+        // Set after the relationship is appended: assigning `properties` discards existing indexes.
+        goalRevision.indexes = [index("byGoalEffectiveDay", [goalRevisionAttributes[1], goalRevisionAttributes[8]])]
 
         let trackerID = attribute("trackerID", .UUIDAttributeType)
         let localDay = attribute("localDay", .integer32AttributeType, defaultValue: 0)

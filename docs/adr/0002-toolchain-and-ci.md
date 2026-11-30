@@ -48,7 +48,7 @@ Dependency policy: exact versions, and only releases published at least about tw
 - Minimum iOS version: P0.10. iOS 18 compatibility is **unverified**. No iOS 18 simulator runtime is installed locally, and the `xcode-27` CI image has only iOS 27 runtimes.
 - Entitlements and capabilities (App Groups, HealthKit, App Attest): added by the P0.6 and P0.7 spikes.
 - Signing team: the owner sets `DEVELOPMENT_TEAM` in Xcode for device builds; simulator builds and CI need none.
-- Synthetic fixtures: wait for the P0.3 schema.
+- Synthetic fixtures: delivered with the P0.3 schema prototype (`ios/Tests/Unit/Persistence/Fixtures/`, seeded generator and committed manifest; ADR 0003).
 
 ## Consequences
 
