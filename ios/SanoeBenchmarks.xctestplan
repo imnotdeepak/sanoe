@@ -1,0 +1,34 @@
+{
+  "configurations" : [
+    {
+      "id" : "9A3C2D71-6B4E-4F08-8C55-1E2F3A4B5C62",
+      "name" : "Benchmarks",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "environmentVariableEntries" : [
+      {
+        "key" : "SANOE_BENCHMARK",
+        "value" : "1"
+      }
+    ]
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "selectedTests" : [
+        "CoreDataBenchmark",
+        "SwiftDataBenchmark"
+      ],
+      "target" : {
+        "containerPath" : "container:Sanoe.xcodeproj",
+        "identifier" : "008866DC30BCCE32003FB289",
+        "name" : "SanoeTests"
+      }
+    }
+  ],
+  "version" : 1
+}

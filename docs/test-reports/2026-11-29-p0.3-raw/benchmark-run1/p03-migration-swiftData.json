@@ -1,0 +1,176 @@
+{
+  "checks" : {
+    "run0.entryCount" : true,
+    "run0.everyEntryIdenticalAfterMigration" : true,
+    "run0.summariesMatchReference" : true,
+    "run1.entryCount" : true,
+    "run1.summariesMatchReference" : true,
+    "run2.entryCount" : true,
+    "run2.summariesMatchReference" : true
+  },
+  "counts" : {
+
+  },
+  "environment" : {
+    "buildConfiguration" : "Release",
+    "deviceModel" : "iPhone19,2",
+    "deviceName" : "iPhone 18 Pro",
+    "isSimulator" : true,
+    "lowPowerMode" : false,
+    "osVersion" : "Version 27.0 (Build 24A434)",
+    "physicalMemoryGB" : 16,
+    "processorCount" : 10,
+    "thermalState" : "nominal"
+  },
+  "finishedAt" : "2026-11-30T02:12:59Z",
+  "fixture" : {
+    "distinctEntryDays" : 1826,
+    "entries" : 100000,
+    "entriesOnDSTTransitionDays" : 602,
+    "entriesPerSource" : {
+      "manual" : 89806,
+      "widget" : 10194
+    },
+    "entriesPerTimeZone" : {
+      "America\/Toronto" : 93537,
+      "America\/Vancouver" : 1260,
+      "Asia\/Kolkata" : 1314,
+      "Asia\/Tokyo" : 1316,
+      "Australia\/Lord_Howe" : 822,
+      "Europe\/London" : 1751
+    },
+    "entriesPerTracker" : {
+      "breathwork" : 5932,
+      "cold-shower" : 4069,
+      "custom-stretch-breaks" : 7966,
+      "meditation" : 8015,
+      "mobility" : 6057,
+      "pull-ups" : 7864,
+      "push-ups" : 12020,
+      "reading" : 10122,
+      "sunlight" : 7954,
+      "water" : 30001
+    },
+    "firstEntryDay" : 20210101,
+    "generatorVersion" : 1,
+    "goalRevisions" : 24,
+    "healthSamples" : 20000,
+    "healthSamplesPerType" : {
+      "HKQuantityTypeIdentifierDietaryWater" : 3088,
+      "HKQuantityTypeIdentifierStepCount" : 16912
+    },
+    "lastEntryDay" : 20251231,
+    "quantityPerTracker" : {
+      "breathwork" : 3009960,
+      "cold-shower" : 4069,
+      "custom-stretch-breaks" : 23600,
+      "meditation" : 7598400,
+      "mobility" : 6384000,
+      "pull-ups" : 62322,
+      "push-ups" : 270789,
+      "reading" : 327403,
+      "sunlight" : 16713000,
+      "water" : 11898740
+    },
+    "sha256" : "0c5274e8a2b3ebc0b586a8e1497c79f6002fbc7d6021744768834284440b94b0",
+    "spec" : {
+      "dayCount" : 1826,
+      "entryCount" : 100000,
+      "healthSampleCount" : 20000,
+      "name" : "five-years-100k",
+      "seed" : 20261129,
+      "startDay" : 20210101
+    },
+    "trackerDays" : 17889,
+    "trackers" : 11
+  },
+  "framework" : "swiftData",
+  "memory" : [
+    {
+      "footprintMB" : 38.158538818359375,
+      "peakFootprintMB" : 38.158538818359375,
+      "phase" : "start"
+    },
+    {
+      "footprintMB" : 57.34608459472656,
+      "peakFootprintMB" : 78.14295959472656,
+      "phase" : "after V1 seed"
+    },
+    {
+      "footprintMB" : 62.486915588378906,
+      "peakFootprintMB" : 299.0494155883789,
+      "phase" : "after migrations"
+    }
+  ],
+  "metrics" : [
+    {
+      "footprintAfterMB" : 57.34608459472656,
+      "max" : 12214.51025,
+      "mean" : 12214.51025,
+      "min" : 12214.51025,
+      "name" : "v1.seed100k",
+      "note" : "prior-version store written with the V1 schema",
+      "p50" : 12214.51025,
+      "p95" : 12214.51025,
+      "raw" : [
+        12214.51025
+      ],
+      "samples" : 1,
+      "unit" : "ms"
+    },
+    {
+      "footprintAfterMB" : 62.486915588378906,
+      "max" : 16608.958709,
+      "mean" : 16046.704292,
+      "min" : 15722.083375,
+      "name" : "migrate.v1ToV2.100k",
+      "note" : "open with V2 + migration plan: lightweight changes, then DailySummary backfill",
+      "p50" : 15809.070792,
+      "p95" : 16608.958709,
+      "raw" : [
+        16608.958709,
+        15722.083375,
+        15809.070792
+      ],
+      "samples" : 3,
+      "unit" : "ms"
+    }
+  ],
+  "notes" : [
+
+  ],
+  "schemaVersion" : 1,
+  "sqliteIndexes" : [
+    "ACHANGE.ACHANGE_ZTRANSACTIONID_INDEX: CREATE INDEX ACHANGE_ZTRANSACTIONID_INDEX ON ACHANGE (ZTRANSACTIONID)",
+    "ATRANSACTION.ATRANSACTION_ZAUTHORTS_INDEX: CREATE INDEX ATRANSACTION_ZAUTHORTS_INDEX ON ATRANSACTION (ZAUTHORTS)",
+    "ATRANSACTION.ATRANSACTION_ZBUNDLEIDTS_INDEX: CREATE INDEX ATRANSACTION_ZBUNDLEIDTS_INDEX ON ATRANSACTION (ZBUNDLEIDTS)",
+    "ATRANSACTION.ATRANSACTION_ZCONTEXTNAMETS_INDEX: CREATE INDEX ATRANSACTION_ZCONTEXTNAMETS_INDEX ON ATRANSACTION (ZCONTEXTNAMETS)",
+    "ATRANSACTION.ATRANSACTION_ZPROCESSIDTS_INDEX: CREATE INDEX ATRANSACTION_ZPROCESSIDTS_INDEX ON ATRANSACTION (ZPROCESSIDTS)",
+    "ATRANSACTION.Z_TRANSACTION_TransactionAuthorIndex: CREATE INDEX Z_TRANSACTION_TransactionAuthorIndex ON ATRANSACTION (ZAUTHOR COLLATE BINARY ASC)",
+    "ATRANSACTION.Z_TRANSACTION_TransactionTimestampIndex: CREATE INDEX Z_TRANSACTION_TransactionTimestampIndex ON ATRANSACTION (ZTIMESTAMP COLLATE BINARY ASC)",
+    "ATRANSACTIONSTRING.Z_TRANSACTIONSTRING_UNIQUE_NAME: CREATE UNIQUE INDEX Z_TRANSACTIONSTRING_UNIQUE_NAME ON ATRANSACTIONSTRING (ZNAME COLLATE BINARY ASC)",
+    "ZAPPLIEDOPERATION.Z_AppliedOperation_UNIQUE_operationID: CREATE UNIQUE INDEX Z_AppliedOperation_UNIQUE_operationID ON ZAPPLIEDOPERATION (ZOPERATIONID COLLATE BINARY ASC)",
+    "ZDAILYSUMMARY.Z_DailySummary_SwiftDataIndexOnBinarylocalDay: CREATE INDEX Z_DailySummary_SwiftDataIndexOnBinarylocalDay ON ZDAILYSUMMARY (ZLOCALDAY COLLATE BINARY ASC)",
+    "ZDAILYSUMMARY.Z_DailySummary_UNIQUE_trackerID_localDay: CREATE UNIQUE INDEX Z_DailySummary_UNIQUE_trackerID_localDay ON ZDAILYSUMMARY (ZTRACKERID COLLATE BINARY ASC, ZLOCALDAY COLLATE BINARY ASC)",
+    "ZDERIVEDDATASTATE.Z_DerivedDataState_UNIQUE_name: CREATE UNIQUE INDEX Z_DerivedDataState_UNIQUE_name ON ZDERIVEDDATASTATE (ZNAME COLLATE BINARY ASC)",
+    "ZGOALREVISION.ZGOALREVISION_ZTRACKER_INDEX: CREATE INDEX ZGOALREVISION_ZTRACKER_INDEX ON ZGOALREVISION (ZTRACKER)",
+    "ZGOALREVISION.Z_GoalRevision_SwiftDataIndexOnBinarygoalIDeffectiveDay: CREATE INDEX Z_GoalRevision_SwiftDataIndexOnBinarygoalIDeffectiveDay ON ZGOALREVISION (ZGOALID COLLATE BINARY ASC, ZEFFECTIVEDAY COLLATE BINARY ASC)",
+    "ZGOALREVISION.Z_GoalRevision_UNIQUE_goalID_revision: CREATE UNIQUE INDEX Z_GoalRevision_UNIQUE_goalID_revision ON ZGOALREVISION (ZGOALID COLLATE BINARY ASC, ZREVISION COLLATE BINARY ASC)",
+    "ZGOALREVISION.Z_GoalRevision_UNIQUE_operationID: CREATE UNIQUE INDEX Z_GoalRevision_UNIQUE_operationID ON ZGOALREVISION (ZOPERATIONID COLLATE BINARY ASC)",
+    "ZGOALREVISION.Z_GoalRevision_UNIQUE_revisionID: CREATE UNIQUE INDEX Z_GoalRevision_UNIQUE_revisionID ON ZGOALREVISION (ZREVISIONID COLLATE BINARY ASC)",
+    "ZTRACKERENTRY.Z_TrackerEntry_SwiftDataIndexOnBinarytrackerIDlocalDay: CREATE INDEX Z_TrackerEntry_SwiftDataIndexOnBinarytrackerIDlocalDay ON ZTRACKERENTRY (ZTRACKERID COLLATE BINARY ASC, ZLOCALDAY COLLATE BINARY ASC)",
+    "ZTRACKERENTRY.Z_TrackerEntry_UNIQUE_entryID: CREATE UNIQUE INDEX Z_TrackerEntry_UNIQUE_entryID ON ZTRACKERENTRY (ZENTRYID COLLATE BINARY ASC)",
+    "ZTRACKERENTRY.Z_TrackerEntry_UNIQUE_operationID: CREATE UNIQUE INDEX Z_TrackerEntry_UNIQUE_operationID ON ZTRACKERENTRY (ZOPERATIONID COLLATE BINARY ASC)",
+    "ZTRACKERINSTANCE.Z_TrackerInstance_UNIQUE_trackerID: CREATE UNIQUE INDEX Z_TrackerInstance_UNIQUE_trackerID ON ZTRACKERINSTANCE (ZTRACKERID COLLATE BINARY ASC)"
+  ],
+  "startedAt" : "2026-11-30T02:11:54Z",
+  "storeFileBytes" : {
+    "v1\/Sanoe-swiftData.sqlite" : 24977408,
+    "v1\/Sanoe-swiftData.sqlite-shm" : 32768,
+    "v1\/Sanoe-swiftData.sqlite-wal" : 0,
+    "v2\/Sanoe-swiftData.sqlite" : 25165824,
+    "v2\/Sanoe-swiftData.sqlite-shm" : 32768,
+    "v2\/Sanoe-swiftData.sqlite-wal" : 2504992
+  },
+  "suite" : "migration"
+}

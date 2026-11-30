@@ -1,0 +1,33 @@
+{
+  "configurations" : [
+    {
+      "id" : "4F0B6A52-3C1D-4E7A-9B21-5D7E8F903A11",
+      "name" : "Default",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:Sanoe.xcodeproj",
+        "identifier" : "008866DC30BCCE32003FB289",
+        "name" : "SanoeTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Sanoe.xcodeproj",
+        "identifier" : "008866E630BCCE32003FB289",
+        "name" : "SanoeUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

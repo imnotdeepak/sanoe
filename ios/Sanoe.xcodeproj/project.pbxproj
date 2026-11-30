@@ -91,6 +91,11 @@
 			path = Widgets;
 			sourceTree = "<group>";
 		};
+		0088A00130BCE000003FB289 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -123,6 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				008866D230BCCE30003FB289 /* Sanoe */,
+				0088A00130BCE000003FB289 /* Shared */,
 				0088670230BCCE50003FB289 /* Widgets */,
 				008866FD30BCCE50003FB289 /* Frameworks */,
 				008866D130BCCE30003FB289 /* Products */,
@@ -178,6 +184,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				008866D230BCCE30003FB289 /* Sanoe */,
+				0088A00130BCE000003FB289 /* Shared */,
 			);
 			name = Sanoe;
 			productName = Sanoe;
@@ -220,6 +227,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				008866EA30BCCE32003FB289 /* UI */,
+				0088A00130BCE000003FB289 /* Shared */,
 			);
 			name = SanoeUITests;
 			productName = SanoeUITests;
