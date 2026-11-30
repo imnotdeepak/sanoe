@@ -19,7 +19,7 @@ P0.2 needs native Xcode targets, a provisional app and widget shell, a backend s
 | Language | Swift 6 language mode. The app target uses Xcode's defaults of MainActor default isolation and approachable concurrency; the widget and test targets are nonisolated by default |
 | Targets | `Sanoe` (app), `SanoeWidgetsExtension`, `SanoeTests` (Swift Testing), `SanoeUITests` (XCTest UI), all with ADR 0001 bundle IDs |
 | Platform | iPhone only (`TARGETED_DEVICE_FAMILY = 1`), iOS SDK only |
-| Deployment target | iOS 18.0 on every target for now. ADR 0004 sets the minimum to iOS 26.0; the targets change after the P0.3 branch merges |
+| Deployment target | iOS 26.0 on every target (ADR 0004). It was iOS 18.0 until the P0.3 branch merged |
 | Layout | §11 proposed layout: `ios/Sanoe/App`, `ios/Widgets`, `ios/Tests/Unit`, `ios/Tests/UI` |
 | Scheme | Shared `Sanoe` scheme runs unit and UI tests; UI tests run serially |
 | Swift lint | `swift-format` bundled with the Xcode toolchain (`ios/.swift-format`), no third-party linter |

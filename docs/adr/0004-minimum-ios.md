@@ -50,13 +50,12 @@ What Sanoe needs is all available on iOS 18 as well: the `Tab` API, `@Observable
 Set the minimum to **iOS 26.0** for the app and widget. Before release (P11), re-check Apple's latest adoption figures. Keep iOS 26.0 unless the iOS 26-or-later share among recent iPhones is clearly below the usual level for a launch.
 
 Follow-up work:
-- Change `IPHONEOS_DEPLOYMENT_TARGET` from 18.0 to 26.0 on all four targets in one small change, after the P0.3 branch merges so the project file isn't edited in two places.
-- Remove availability guards that the new floor makes unnecessary, and update ADR 0002's provisional note.
+- Done: `IPHONEOS_DEPLOYMENT_TARGET` changed from 18.0 to 26.0 on all four targets after the P0.3 branch merged, and ADR 0002 updated. The code had no `#available` or `@available` guards to remove.
 - Run the §15 oldest-device baseline (P0.15) on an iPhone 11 or iPhone SE (2nd gen) on iOS 26.
 
 ## Not verified
 
-- No build or test has run on an iOS 18 or iOS 26 simulator or device. Local and CI runs so far used iOS 27.0.
+- Simulator only: after the target change, lint and `ios/scripts/test.sh -parallel-testing-enabled NO` passed on 2026-11-29 on an iPhone 17 Pro iOS 26.5 simulator and an iPhone 17 iOS 27.0 simulator. Each run had 37 tests: 32 passed, 4 benchmark tests skipped (they run only on request) and 1 expected failure (the SwiftData cross-process race recorded in ADR 0003). No iOS 26.0 simulator runtime is installed, so 26.0 itself is untested, and no device run has happened.
 - The current iOS 26+ share is unknown.
 - The Medications API's third-party authorization flow, and whether it covers §3 medication needs, is a P0.6 or P5 question.
 - Market skew is unknown: whether Sanoe's US/Canada audience uses older iPhones more than average.
