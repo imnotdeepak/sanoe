@@ -60,19 +60,66 @@ final class HealthKitWaterSpikeUITests: XCTestCase {
         button.tap()
     }
 
-    /// The HealthKit sheet appears only on the first request for this simulator and app. On iOS 26.5 its
-    /// "Turn On All" cell and bottom "Allow" button carry these accessibility identifiers; labels are fallbacks.
+    /// The HealthKit sheet appears only on the first request for this simulator and app.
+    ///
+    /// Up to iOS 26 its "Turn On All" cell and bottom "Allow" button carry accessibility identifiers. iOS 27.0
+    /// changes it (seen on an iPhone 17 simulator at the default text size):
+    /// - The cell reads "Select All" but keeps its identifier.
+    /// - "Allow" is plain text at the end of the scrolling sheet. XCTest sometimes lists it, with a frame
+    ///   above the screen, and sometimes not at all, so the test scrolls to the end and taps where it sits.
+    /// - A second page asks how much past data to share, with Allow disabled until an option is chosen.
+    ///   The test chooses "All Recorded Data and Future Data" because the import step needs history.
+    /// The positions were measured on an iPhone 17 simulator at the default text size.
     @MainActor
     private func grantWaterAccessIfAsked(_ app: XCUIApplication) {
-        let turnOnAll = firstExisting(
+        let selectAll = firstExisting(
             [app.cells["UIA.Health.AuthSheet.AllCategoryButton"], app.descendants(matching: .any)["Turn On All"]],
             timeout: 8
         )
-        guard let turnOnAll else { return }
-        turnOnAll.tap()
-        let allow = firstExisting([app.buttons["UIA.Health.Allow.Button"], app.buttons["Allow"]], timeout: 5)
-        XCTAssertNotNil(allow, "The HealthKit sheet has no Allow button")
-        allow?.tap()
+        guard let selectAll else { return }
+        selectAll.tap()
+        tapAllow(in: app, scrolling: true, pointsAboveBottom: 194)
+
+        let firstPageGone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: selectAll)
+        guard XCTWaiter.wait(for: [firstPageGone], timeout: 10) == .completed else {
+            record(app.debugDescription, named: "sheet-hierarchy")
+            XCTFail("The HealthKit sheet stayed on its first page after tapping Allow")
+            return
+        }
+        // Before iOS 27 the sheet has closed by now and the request has finished. Otherwise this is the
+        // iOS 27 history page (the app's own buttons still exist behind it, so they are no signal).
+        let requestFinished = expectation(
+            for: NSPredicate(format: "label CONTAINS %@", "Write access"), evaluatedWith: app.staticTexts["p06.result"])
+        guard XCTWaiter.wait(for: [requestFinished], timeout: 3) != .completed else { return }
+        let allHistory = app.descendants(matching: .any)["All Recorded Data and Future Data"]
+        if allHistory.exists && allHistory.isHittable {
+            allHistory.tap()
+        } else {
+            tapFromBottom(in: app, points: 262)
+        }
+        tapAllow(in: app, scrolling: false, pointsAboveBottom: 127)
+    }
+
+    /// Taps the sheet's Allow button as an element when XCTest can, otherwise at its measured position.
+    @MainActor
+    private func tapAllow(in app: XCUIApplication, scrolling: Bool, pointsAboveBottom: CGFloat) {
+        let allow = app.buttons["UIA.Health.Allow.Button"]
+        if allow.waitForExistence(timeout: 2) && allow.isHittable {
+            allow.tap()
+            return
+        }
+        if scrolling {
+            for _ in 0..<3 { app.swipeUp() }
+        }
+        tapFromBottom(in: app, points: pointsAboveBottom)
+    }
+
+    @MainActor
+    private func tapFromBottom(in app: XCUIApplication, points: CGFloat) {
+        let window = app.windows.firstMatch.frame
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: window.midX, dy: window.maxY - points))
+            .tap()
     }
 
     @MainActor
