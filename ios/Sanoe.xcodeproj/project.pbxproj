@@ -65,6 +65,19 @@
 			);
 			target = 008866FB30BCCE50003FB289 /* SanoeWidgetsExtension */;
 		};
+		0088A0F130BCF000003FB289 /* Exceptions for "Shared" folder in "SanoeWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				PersistencePrototype/CoreDataSchema.swift,
+				PersistencePrototype/CoreDataStores.swift,
+				PersistencePrototype/CrossProcessCheck.swift,
+				PersistencePrototype/PrototypeStore.swift,
+				PersistencePrototype/PrototypeValues.swift,
+				PersistencePrototype/SwiftDataSchema.swift,
+				PersistencePrototype/SwiftDataStores.swift,
+			);
+			target = 008866FB30BCCE50003FB289 /* SanoeWidgetsExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -93,6 +106,9 @@
 		};
 		0088A00130BCE000003FB289 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0088A0F130BCF000003FB289 /* Exceptions for "Shared" folder in "SanoeWidgetsExtension" target */,
+			);
 			path = Shared;
 			sourceTree = "<group>";
 		};
@@ -246,6 +262,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				0088670230BCCE50003FB289 /* Widgets */,
+				0088A00130BCE000003FB289 /* Shared */,
 			);
 			name = SanoeWidgetsExtension;
 			productName = SanoeWidgetsExtension;
@@ -663,6 +680,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widgets/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Widgets/SanoeWidgets.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sanoe Widgets";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -699,6 +717,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widgets/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Widgets/SanoeWidgets.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sanoe Widgets";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (

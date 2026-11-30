@@ -18,6 +18,8 @@ struct TabPlaceholderView: View {
                 if tab == .profile {
                     // P0.6 spike, debug builds only.
                     NavigationLink("HealthKit water test") { HealthKitWaterSpikeView() }
+                    // P0.7 spike, debug builds only.
+                    NavigationLink("Widget write test") { WidgetWriteSpikeView() }
                 }
             #endif
         }

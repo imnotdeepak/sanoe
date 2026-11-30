@@ -10,6 +10,7 @@ struct SanoeApp: App {
             // P0.6 HealthKit spike: background delivery only wakes the app for an observer started at
             // launch. Does nothing unless background delivery was turned on in the spike screen.
             HealthKitWaterSpikeObserver.startIfEnabled()
+            WidgetWriteSpikeHarness.runIfRequested()
         #endif
     }
 
