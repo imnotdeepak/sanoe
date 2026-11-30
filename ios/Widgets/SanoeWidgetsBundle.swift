@@ -5,5 +5,8 @@ import WidgetKit
 struct SanoeWidgetsBundle: WidgetBundle {
     var body: some Widget {
         PlaceholderWidget()
+        #if DEBUG
+            WaterQuickAddWidget()
+        #endif
     }
 }
